@@ -1,0 +1,30 @@
+{
+  "name": "copilotkit-arch-generator",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --turbopack -p 3001",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "canvas": "docker run -d -p 3000:3000 --name mcp-excalidraw-canvas ghcr.io/yctimlin/mcp_excalidraw-canvas:latest",
+    "canvas:stop": "docker stop mcp-excalidraw-canvas && docker rm mcp-excalidraw-canvas",
+    "mcp:bridge": "npx -y supergateway --outputTransport streamableHttp --port 8080 --stdio \"docker run -i --rm -e EXPRESS_SERVER_URL=http://host.docker.internal:3000 -e ENABLE_CANVAS_SYNC=true ghcr.io/yctimlin/mcp_excalidraw:latest\""
+  },
+  "dependencies": {
+    "@copilotkit/react-core": "^1.52.1",
+    "@copilotkit/react-ui": "^1.52.1",
+    "@copilotkit/runtime": "^1.52.1",
+    "@excalidraw/excalidraw": "^0.18.0",
+    "@tailwindcss/postcss": "^4.2.1",
+    "@types/node": "^25.3.3",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "next": "^16.1.6",
+    "postcss": "^8.5.8",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4",
+    "tailwindcss": "^4.2.1",
+    "typescript": "^5.9.3"
+  }
+}

@@ -1,0 +1,7 @@
+services:
+  # Excalidraw Canvas server — web UI + REST API + WebSocket (port 3000)
+  excalidraw-canvas:
+    image: ghcr.io/yctimlin/mcp_excalidraw-canvas:latest
+    ports:
+      - "3000:3000"
+    restart: unless-stopped
